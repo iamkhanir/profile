@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khagendra Niroula — Full-Stack &amp; Systems Integration Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --ink:#0F1521;
+    --panel:#161E2E;
+    --panel-2:#1C2739;
+    --line: rgba(168,179,199,0.14);
+    --slate:#A8B3C7;
+    --off:#E8ECF3;
+    --teal:#4FD1C5;
+    --amber:#F2A65A;
+    --teal-dim: rgba(79,209,197,0.12);
+    --amber-dim: rgba(242,166,90,0.12);
+    --radius: 10px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--ink);
+    color:var(--off);
+    font-family:'Inter', -apple-system, sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.6;
+  }
+  h1,h2,h3{
+    font-family:'Space Grotesk', sans-serif;
+    font-weight:600;
+    margin:0;
+    letter-spacing:-0.01em;
+  }
+  .mono{
+    font-family:'JetBrains Mono', monospace;
+  }
+  a{color:inherit; text-decoration:none;}
+  .wrap{
+    max-width:1120px;
+    margin:0 auto;
+    padding:0 32px;
+  }
+  @media (max-width:640px){ .wrap{padding:0 20px;} }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--teal);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+    html{scroll-behavior:auto;}
+  }
+
+  /* ---------- NAV ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(15,21,33,0.85);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    height:64px;
+  }
+  .logo{
+    font-family:'JetBrains Mono', monospace;
+    font-size:15px;
+    color:var(--off);
+    display:flex; align-items:center; gap:8px;
+  }
+  .logo .dot{
+    width:8px; height:8px; border-radius:50%;
+    background:var(--teal);
+    box-shadow:0 0 8px var(--teal);
+  }
+  .navlinks{ display:flex; gap:32px; font-size:14px; color:var(--slate); }
+  .navlinks a{ transition:color .2s; }
+  .navlinks a:hover{ color:var(--teal); }
+  @media (max-width:640px){ .navlinks{ display:none; } }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    padding:96px 0 80px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-grid{
+    display:grid;
+    grid-template-columns:1.05fr 0.95fr;
+    gap:56px;
+    align-items:center;
+  }
+  @media (max-width:900px){
+    .hero-grid{ grid-template-columns:1fr; }
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12.5px;
+    color:var(--teal);
+    text-transform:uppercase;
+    letter-spacing:0.12em;
+    margin-bottom:18px;
+    display:flex; align-items:center; gap:10px;
+  }
+  .eyebrow::before{
+    content:'';
+    width:24px; height:1px;
+    background:var(--teal);
+  }
+  .hero h1{
+    font-size:clamp(34px, 5vw, 54px);
+    line-height:1.08;
+    color:var(--off);
+  }
+  .hero h1 span{ color:var(--teal); }
+  .hero p.lead{
+    margin-top:22px;
+    font-size:17px;
+    color:var(--slate);
+    max-width:52ch;
+  }
+  .hero-cta{
+    margin-top:32px;
+    display:flex; gap:14px; flex-wrap:wrap;
+  }
+  .btn{
+    padding:12px 22px;
+    border-radius:8px;
+    font-size:14px;
+    font-weight:500;
+    display:inline-flex; align-items:center; gap:8px;
+    transition:transform .15s, background .15s, border-color .15s;
+    border:1px solid transparent;
+  }
+  .btn-primary{
+    background:var(--teal);
+    color:#08151a;
+    font-weight:600;
+  }
+  .btn-primary:hover{ transform:translateY(-1px); background:#63dbd0; }
+  .btn-ghost{
+    border-color:var(--line);
+    color:var(--off);
+  }
+  .btn-ghost:hover{ border-color:var(--teal); color:var(--teal); }
+
+  .hero-stats{
+    display:flex; gap:28px;
+    margin-top:44px;
+    flex-wrap:wrap;
+  }
+  .stat .num{
+    font-family:'JetBrains Mono', monospace;
+    font-size:22px; color:var(--off);
+  }
+  .stat .lbl{
+    font-size:12.5px; color:var(--slate); margin-top:2px;
+  }
+
+  /* network diagram */
+  .diagram-box{
+    position:relative;
+    aspect-ratio:1/1;
+    max-width:460px;
+    margin:0 auto;
+  }
+  .diagram-box svg{ width:100%; height:100%; }
+  .avatar-ring{
+    position:absolute;
+    top:50%; left:50%;
+    transform:translate(-50%,-50%);
+    width:120px; height:120px;
+    border-radius:50%;
+    overflow:hidden;
+    border:2px solid var(--teal);
+    box-shadow:0 0 0 6px var(--ink), 0 0 24px rgba(79,209,197,0.35);
+    z-index:2;
+  }
+  .avatar-ring img{
+    width:100%; height:100%;
+    object-fit:cover;
+    display:block;
+    filter:saturate(0.92) contrast(1.02);
+  }
+  .node-label{
+    font-family:'JetBrains Mono', monospace;
+    font-size:10.5px;
+    fill:var(--slate);
+  }
+  .node-label.center{ fill:var(--off); font-size:11.5px; }
+  .path-flow{
+    stroke-dasharray:6 8;
+    animation:flow 3.5s linear infinite;
+  }
+  @keyframes flow{ to{ stroke-dashoffset:-140; } }
+  .pulse{
+    animation:pulse 2.6s ease-in-out infinite;
+  }
+  @keyframes pulse{
+    0%,100%{ opacity:0.55; r:4; }
+    50%{ opacity:1; r:5.5; }
+  }
+
+  /* ---------- SECTION shared ---------- */
+  section{ padding:88px 0; border-top:1px solid var(--line); }
+  .sec-head{ margin-bottom:48px; max-width:60ch; }
+  .sec-eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:12px; color:var(--amber);
+    text-transform:uppercase; letter-spacing:0.12em;
+    margin-bottom:10px;
+  }
+  .sec-head h2{ font-size:clamp(24px,3vw,32px); color:var(--off); }
+  .sec-head p{ color:var(--slate); margin-top:12px; font-size:15.5px; }
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.3fr 1fr;
+    gap:48px;
+  }
+  @media (max-width:840px){ .about-grid{ grid-template-columns:1fr; } }
+  .about-grid p{ color:var(--slate); font-size:15.5px; margin-bottom:16px; }
+  .about-grid strong{ color:var(--off); font-weight:600; }
+  .fact-list{ display:flex; flex-direction:column; gap:0; }
+  .fact{
+    display:flex; justify-content:space-between; gap:16px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14px;
+  }
+  .fact:first-child{ padding-top:0; }
+  .fact .k{ color:var(--slate); }
+  .fact .v{ color:var(--off); font-family:'JetBrains Mono', monospace; font-size:13px; text-align:right; }
+
+  /* ---------- STACK ---------- */
+  .stack-grid{
+    display:grid;
+    grid-template-columns:repeat(4, 1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+  }
+  @media (max-width:900px){ .stack-grid{ grid-template-columns:repeat(2,1fr); } }
+  @media (max-width:520px){ .stack-grid{ grid-template-columns:1fr; } }
+  .stack-cell{
+    background:var(--panel);
+    padding:26px 22px;
+  }
+  .stack-cell .tag{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px; color:var(--teal);
+    text-transform:uppercase; letter-spacing:0.08em;
+    margin-bottom:14px;
+    display:block;
+  }
+  .stack-cell ul{ list-style:none; margin:0; padding:0; }
+  .stack-cell li{
+    color:var(--off);
+    font-size:14.5px;
+    padding:6px 0;
+    border-top:1px solid var(--line);
+  }
+  .stack-cell li:first-child{ border-top:none; padding-top:0; }
+
+  /* ---------- WORK ---------- */
+  .work-list{ display:flex; flex-direction:column; gap:1px; background:var(--line); border:1px solid var(--line); border-radius:var(--radius); overflow:hidden;}
+  .work-item{
+    background:var(--panel);
+    padding:30px 28px;
+    display:grid;
+    grid-template-columns:44px 1fr auto;
+    gap:22px;
+    align-items:start;
+    transition:background .2s;
+  }
+  .work-item:hover{ background:var(--panel-2); }
+  @media (max-width:700px){
+    .work-item{ grid-template-columns:1fr; }
+    .work-item .idx{ display:none; }
+  }
+  .work-item .idx{
+    font-family:'JetBrains Mono', monospace;
+    color:var(--amber);
+    font-size:13px;
+    padding-top:3px;
+  }
+  .work-item h3{ font-size:18px; color:var(--off); margin-bottom:8px; }
+  .work-item p{ color:var(--slate); font-size:14.5px; max-width:56ch; }
+  .work-tags{ display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .work-tags span{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11px;
+    color:var(--slate);
+    border:1px solid var(--line);
+    padding:4px 9px;
+    border-radius:5px;
+  }
+  .work-status{
+    font-family:'JetBrains Mono', monospace;
+    font-size:11.5px;
+    color:var(--teal);
+    background:var(--teal-dim);
+    padding:5px 10px;
+    border-radius:20px;
+    white-space:nowrap;
+    height:fit-content;
+  }
+
+  /* ---------- CONTACT ---------- */
+  .contact-box{
+    background:var(--panel);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:56px 48px;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:40px;
+    align-items:center;
+  }
+  @media (max-width:800px){
+    .contact-box{ grid-template-columns:1fr; padding:40px 28px; }
+  }
+  .contact-box h2{ font-size:clamp(22px,3vw,30px); color:var(--off); margin-bottom:14px; }
+  .contact-box p{ color:var(--slate); font-size:15px; max-width:44ch; }
+  .contact-links{ display:flex; flex-direction:column; gap:0; }
+  .contact-links a{
+    display:flex; justify-content:space-between; align-items:center;
+    padding:16px 0;
+    border-bottom:1px solid var(--line);
+    font-size:14.5px;
+    color:var(--off);
+    transition:color .2s;
+  }
+  .contact-links a:first-child{ padding-top:0; }
+  .contact-links a:last-child{ border-bottom:none; }
+  .contact-links a:hover{ color:var(--teal); }
+  .contact-links .arrow{ color:var(--slate); transition:transform .2s; }
+  .contact-links a:hover .arrow{ transform:translateX(3px); color:var(--teal); }
+
+  footer{
+    border-top:1px solid var(--line);
+    padding:28px 0;
+    font-size:13px;
+    color:var(--slate);
+    display:flex; justify-content:space-between;
+    font-family:'JetBrains Mono', monospace;
+  }
+  @media (max-width:600px){ footer{ flex-direction:column; gap:8px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo"><span class="dot"></span>kha.nir</div>
+    <div class="navlinks">
+      <a href="#about">About</a>
+      <a href="#stack">Stack</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </div>
+    <a href="#contact" class="btn btn-ghost" style="padding:8px 16px; font-size:13px;">Get in touch</a>
+  </nav>
+</header>
+
+<section class="hero" style="border-top:none;">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Full-stack &amp; systems integration developer</div>
+      <h1>Kha Nir builds the <span>connective tissue</span> between systems that don't naturally talk to each other.</h1>
+      <p class="lead">I design and ship web applications across Java/Spring Boot and PHP/Laravel, then wire them into the systems around them — databases, payment gateways, and third-party APIs — so the whole thing works as one.</p>
+      <div class="hero-cta">
+        <a href="#work" class="btn btn-primary">View recent work</a>
+        <a href="#contact" class="btn btn-ghost">Start a conversation</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><div class="num">6+</div><div class="lbl">Languages &amp; frameworks in production</div></div>
+        <div class="stat"><div class="num">3</div><div class="lbl">Database engines shipped with</div></div>
+        <div class="stat"><div class="num">API</div><div class="lbl">&amp; payment gateway integration</div></div>
+      </div>
+    </div>
+
+    <div class="diagram-box">
+      <svg viewBox="0 0 460 460" xmlns="http://www.w3.org/2000/svg">
+        <!-- connecting lines -->
+        <g fill="none" stroke="var(--line)" stroke-width="1.4">
+          <line x1="230" y1="230" x2="90" y2="90"/>
+          <line x1="230" y1="230" x2="370" y2="90"/>
+          <line x1="230" y1="230" x2="70" y2="230"/>
+          <line x1="230" y1="230" x2="390" y2="230"/>
+          <line x1="230" y1="230" x2="90" y2="370"/>
+          <line x1="230" y1="230" x2="370" y2="370"/>
+        </g>
+        <!-- animated flow overlay -->
+        <g fill="none" stroke="var(--teal)" stroke-width="1.4" opacity="0.6">
+          <line class="path-flow" x1="230" y1="230" x2="90" y2="90" style="animation-delay:0s"/>
+          <line class="path-flow" x1="230" y1="230" x2="370" y2="90" style="animation-delay:.4s"/>
+          <line class="path-flow" x1="230" y1="230" x2="70" y2="230" style="animation-delay:.8s"/>
+          <line class="path-flow" x1="230" y1="230" x2="390" y2="230" style="animation-delay:1.2s"/>
+          <line class="path-flow" x1="230" y1="230" x2="90" y2="370" style="animation-delay:1.6s"/>
+          <line class="path-flow" x1="230" y1="230" x2="370" y2="370" style="animation-delay:2s"/>
+        </g>
+
+        <!-- outer nodes -->
+        <g>
+          <circle cx="90" cy="90" r="5" fill="var(--amber)" class="pulse"/>
+          <text x="90" y="70" text-anchor="middle" class="node-label">Java / Spring Boot</text>
+
+          <circle cx="370" cy="90" r="5" fill="var(--amber)" class="pulse" style="animation-delay:.3s"/>
+          <text x="370" y="70" text-anchor="middle" class="node-label">PHP / Laravel</text>
+
+          <circle cx="70" cy="230" r="5" fill="var(--teal)" class="pulse" style="animation-delay:.6s"/>
+          <text x="70" y="215" text-anchor="middle" class="node-label">Angular / JS</text>
+
+          <circle cx="390" cy="230" r="5" fill="var(--teal)" class="pulse" style="animation-delay:.9s"/>
+          <text x="390" y="215" text-anchor="middle" class="node-label">MySQL / MSSQL</text>
+
+          <circle cx="90" cy="370" r="5" fill="var(--amber)" class="pulse" style="animation-delay:1.2s"/>
+          <text x="90" y="392" text-anchor="middle" class="node-label">Payment Gateways</text>
+
+          <circle cx="370" cy="370" r="5" fill="var(--amber)" class="pulse" style="animation-delay:1.5s"/>
+          <text x="370" y="392" text-anchor="middle" class="node-label">External / Gov APIs</text>
+        </g>
+
+        <!-- center node (avatar sits on top via HTML overlay) -->
+        <circle cx="230" cy="230" r="64" fill="var(--panel-2)" stroke="var(--teal)" stroke-width="1.5"/>
+      </svg>
+      <div class="avatar-ring">
+        <img src="assets/profile.jpg" alt="Portrait of Khagendra Niroula">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about-grid">
+    <div>
+      <div class="sec-eyebrow">01 / About</div>
+      <h2 style="margin-bottom:20px;">Backend-first, full-stack in practice.</h2>
+      <p>I work across the full lifecycle of a web application — from designing the data model in <strong>MySQL, SQL Server, or SQLite</strong>, to building the service layer in <strong>Java with Spring Boot</strong> or <strong>PHP with Laravel</strong>, to shipping the interface in <strong>Angular, JavaScript, and AJAX</strong>.</p>
+      <p>The part of the job I find most interesting is the seam between systems: getting an application to talk correctly to a <strong>payment gateway</strong>, a third-party <strong>API</strong>, or an external service with its own quirks, timeouts, and edge cases — and making sure it stays reliable once it's live, not just on the day it ships.</p>
+      <p>I'd rather ship something small and correct than something large and fragile.</p>
+    </div>
+    <div class="fact-list">
+      <div class="fact"><span class="k">Backend</span><span class="v">Java · Spring Boot · PHP · Laravel</span></div>
+      <div class="fact"><span class="k">Frontend</span><span class="v">Angular · JavaScript · AJAX</span></div>
+      <div class="fact"><span class="k">Data</span><span class="v">MySQL · SQL Server · SQLite</span></div>
+      <div class="fact"><span class="k">Integration</span><span class="v">REST APIs · Payment Gateways</span></div>
+      <div class="fact"><span class="k">Focus</span><span class="v">Reliable, self-contained systems</span></div>
+      <div class="fact"><span class="k">Approach</span><span class="v">Minimal footprint, maximum clarity</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">02 / Stack</div>
+      <h2>What I build with</h2>
+      <p>A working set of tools I use in production, organized by the layer of the application they belong to.</p>
+    </div>
+    <div class="stack-grid">
+      <div class="stack-cell">
+        <span class="tag">Backend</span>
+        <ul>
+          <li>Java</li>
+          <li>Spring Boot</li>
+          <li>PHP</li>
+          <li>Laravel</li>
+        </ul>
+      </div>
+      <div class="stack-cell">
+        <span class="tag">Frontend</span>
+        <ul>
+          <li>Angular</li>
+          <li>JavaScript</li>
+          <li>AJAX</li>
+          <li>Blade templates</li>
+        </ul>
+      </div>
+      <div class="stack-cell">
+        <span class="tag">Data</span>
+        <ul>
+          <li>MySQL</li>
+          <li>SQL Server</li>
+          <li>SQLite</li>
+        </ul>
+      </div>
+      <div class="stack-cell">
+        <span class="tag">Integration</span>
+        <ul>
+          <li>REST API design</li>
+          <li>Payment gateway integration</li>
+          <li>Third-party &amp; government APIs</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="sec-eyebrow">03 / Work</div>
+      <h2>Selected systems</h2>
+      <p>A sample of the kind of applications I build — most involve a workflow on one side and a strict external system on the other.</p>
+    </div>
+    <div class="work-list">
+      <div class="work-item">
+        <div class="idx mono">01</div>
+        <div>
+          <h3>Staffing management portal</h3>
+          <p>A Laravel-based portal for organizing staffing structures and roster data, with a rebuilt front end and cleaner workflows for the people who use it daily.</p>
+          <div class="work-tags"><span>Laravel</span><span>Blade</span><span>MySQL</span></div>
+        </div>
+        <div class="work-status">Production</div>
+      </div>
+      <div class="work-item">
+        <div class="idx mono">02</div>
+        <div>
+          <h3>Document verification &amp; QR generation</h3>
+          <p>Server-side QR code generation tied to official document records, so each certificate can be verified independently of the system that issued it.</p>
+          <div class="work-tags"><span>PHP</span><span>Laravel</span><span>QR Code</span></div>
+        </div>
+        <div class="work-status">Production</div>
+      </div>
+      <div class="work-item">
+        <div class="idx mono">03</div>
+        <div>
+          <h3>Government revenue payment integration</h3>
+          <p>Integrated an application with a government revenue API over a non-standard connection, handling authentication, whitelisting, and transaction reconciliation.</p>
+          <div class="work-tags"><span>API Integration</span><span>Payment Gateway</span><span>PHP</span></div>
+        </div>
+        <div class="work-status">Production</div>
+      </div>
+      <div class="work-item">
+        <div class="idx mono">04</div>
+        <div>
+          <h3>Online registration workflow</h3>
+          <p>An end-to-end registration system replacing a manual, paper-based process, with structured records and a clear submission-to-approval flow.</p>
+          <div class="work-tags"><span>Laravel</span><span>MySQL</span><span>AJAX</span></div>
+        </div>
+        <div class="work-status">Production</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="contact-box">
+      <div>
+        <h2>Have a system that needs building — or two that need to talk?</h2>
+        <p>Open to full-stack roles, integration work, or projects that need someone comfortable on both the Java and PHP sides of the stack.</p>
+      </div>
+      <div class="contact-links">
+        <a href="mailto:niroulabhai1@gmail.com">niroulabhai1@gmail.com <span class="arrow">→</span></a>
+        <a href="mailto:khagendra@saipal.org">khagendra@saipal.org <span class="arrow">→</span></a>
+        <a href="https://github.com/iamkhanir" target="_blank" rel="noopener">GitHub — iamkhanir <span class="arrow">→</span></a>
+        <a href="https://www.linkedin.com/in/khagendra-niroula-170966100/" target="_blank" rel="noopener">LinkedIn — Khagendra Niroula <span class="arrow">→</span></a>
+        <a href="tel:+9779842789482">+977 984-278-9482 <span class="arrow">→</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="wrap">
+  <div>© 2026 Khagendra Niroula</div>
+  <div>Kathmandu, Nepal</div>
+</footer>
+
+</body>
+</html>
